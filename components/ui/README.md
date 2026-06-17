@@ -1,0 +1,7 @@
+# components/ui
+
+The Halyard design-system toolbox. Every primitive here is tokenized to `DESIGN.md` values via CSS custom properties defined in `app/globals.css`. No stock shadcn look remains; every visual property (color, radius, spacing, typography, motion) references a named token. Token sources: `--color-*` from the OKLCH palette in `DESIGN.md`; `--motion-*` from `motion-plan.md`; `--radius-structural: 0px` and `--radius-control: 2px` from the client corner-radius ruling.
+
+Accessibility commitments: WCAG 2.1 AA is the floor; primary body text targets AAA on the cyanotype ground (chalk-on-ground ~12.8:1). Focus rings are always visible (2px chalk-white ruled outline at 2px offset), never removed. Every state color (amber, drafting-green, signal-red) is always paired with a glyph and a word so nothing relies on color alone. Touch targets are a minimum of 44px. Disabled states are muted and obviously inert; never a washed-out amber that still looks clickable.
+
+For overlap decisions: use `Dialog` (focused modal with focus trap, Escape and click-outside to close, full-screen sheet on mobile) only when the task demands the user complete or dismiss an action before continuing. Inline panels, disclosures, and off-canvas sheets opened by a page-level trigger should be built as non-modal inline components so the user retains context. The wallet-connect affordance, network-switch confirmation, and any destructive-action confirmation are modal candidates; filter drawers, preview panels, and expandable sections are not.

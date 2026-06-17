@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-14T00:00:00Z",
+  "title": "Design System: Halyard",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "primary",
+        "displayName": "Cyanotype Ground",
+        "canonical": "oklch(28.0% 0.0634 251.8)",
+        "hexApprox": "#0E2A47",
+        "note": "Dominant background on every public surface; matte photographic Prussian blueprint blue, never a glowing screen-blue. Chalk-white body text on it clears AAA (~12.8:1).",
+        "tonalRamp": ["#010b1b", "#06182c", "#092038", "#0e2a47", "#183a5e", "#37577b", "#6e89a7", "#ebf1f8"]
+      },
+      "ground-alt": {
+        "role": "primary",
+        "displayName": "Cyanotype Ground (alt)",
+        "canonical": "oklch(30.5% 0.0658 252.8)",
+        "hexApprox": "#14304F",
+        "note": "A near-neighbor of the ground for large alternating bands and the paper-mode text color.",
+        "tonalRamp": ["#010b1b", "#06182c", "#092038", "#0e2a47", "#183a5e", "#37577b", "#6e89a7", "#ebf1f8"]
+      },
+      "raised": {
+        "role": "primary",
+        "displayName": "Ground Raised",
+        "canonical": "oklch(34.2% 0.0752 251.5)",
+        "hexApprox": "#173A5E",
+        "note": "Lifted blue for cards, callouts, title-block panels. Depth is one tonal step plus a hairline rule, never a shadow. Chalk on it ~10.2:1 (AAA).",
+        "tonalRamp": ["#010b1b", "#06182c", "#092038", "#0e2a47", "#183a5e", "#37577b", "#6e89a7", "#ebf1f8"]
+      },
+      "well": {
+        "role": "neutral",
+        "displayName": "Recessed Well",
+        "canonical": "oklch(24.0% 0.0540 252.7)",
+        "hexApprox": "#0A2038",
+        "note": "Wells, inset data regions, the recessed track behind the cap meter. Chalk on it ~14.4:1 (AAA).",
+        "tonalRamp": ["#010b1b", "#06182c", "#092038", "#0e2a47", "#183a5e", "#37577b", "#6e89a7", "#ebf1f8"]
+      },
+      "well-deep": {
+        "role": "neutral",
+        "displayName": "Deep Well",
+        "canonical": "oklch(20.6% 0.0468 252.5)",
+        "hexApprox": "#06182C",
+        "note": "Footer, deepest panels, and the dark blue-black text that sits on amber fills. Chalk on it ~15.7:1 (AAA).",
+        "tonalRamp": ["#010b1b", "#06182c", "#092038", "#0e2a47", "#183a5e", "#37577b", "#6e89a7", "#ebf1f8"]
+      },
+      "chalk": {
+        "role": "neutral",
+        "displayName": "Chalk-White",
+        "canonical": "oklch(95.5% 0.0110 243.7)",
+        "hexApprox": "#EAF1F7",
+        "note": "Primary text, headlines, hairline rules, dimension marks, gridlines. A soft drafting white, never pure #FFFFFF. The white-on-blue of a blueprint.",
+        "tonalRamp": ["#0a1722", "#16242f", "#2c3d49", "#4a5d6b", "#6e828f", "#97a9b5", "#c3d2dc", "#ebf1f8"]
+      },
+      "pale-cyan": {
+        "role": "neutral",
+        "displayName": "Pale-Cyan Drafting",
+        "canonical": "oklch(74.7% 0.0535 240.6)",
+        "hexApprox": "#8FB2CC",
+        "note": "Secondary linework, captions, coordinate labels, axis ticks, muted text. The fainter pencil layer. Clears AA (~6.5:1) for normal text on the ground.",
+        "tonalRamp": ["#143145", "#274c65", "#456e8b", "#638ba9", "#7fa6c4", "#8fb2cc", "#bad1e3", "#e8f0f6"]
+      },
+      "amber": {
+        "role": "secondary",
+        "displayName": "Sodium Amber",
+        "canonical": "oklch(78.2% 0.1544 69.9)",
+        "hexApprox": "#F6A431",
+        "note": "THE ONLY ACCENT. Live, authorized, go, claim-open, T-zero, active step, primary CTA. Warm sodium glow, never electric, never neon-yellow. As text/indicator on ground ~7.1:1 (AAA); as a fill it carries dark blue-black text ~8.7:1 (AAA), never white.",
+        "tonalRamp": ["#442600", "#6f4100", "#a16100", "#cb7f00", "#f6a432", "#ffb042", "#ffcb85", "#ffeacf"]
+      },
+      "amber-bright": {
+        "role": "secondary",
+        "displayName": "Amber Bright",
+        "canonical": "oklch(81.8% 0.1534 73.0)",
+        "hexApprox": "#FFB23E",
+        "note": "Hover/active state of the amber control and the peak of the light-comes-on moment. On ground ~8.1:1.",
+        "tonalRamp": ["#442600", "#6f4100", "#a16100", "#cb7f00", "#f6a432", "#ffb042", "#ffcb85", "#ffeacf"]
+      },
+      "draft-green": {
+        "role": "tertiary",
+        "displayName": "Drafting Green",
+        "canonical": "oklch(72.1% 0.1040 160.0)",
+        "hexApprox": "#74C79C",
+        "note": "Functional state only: success, confirmed, completed, claim-succeeded. Desaturated to sit on the blue. Always paired with a glyph or label, never color-alone. ~7.2:1 on ground at this brightness. Paper-mode deepens to ~#2E7D54.",
+        "tonalRamp": ["#0a3723", "#1b5a3e", "#2d7956", "#499971", "#5fb58a", "#75c59b", "#a9e0c1", "#def5e8"]
+      },
+      "signal-red": {
+        "role": "tertiary",
+        "displayName": "Signal Red",
+        "canonical": "oklch(71.0% 0.1380 26.0)",
+        "hexApprox": "#F08A82",
+        "note": "Functional state only: error, failed, wrong-network, paused. Always paired with the words, never color-alone. ~6.0:1 on ground at this brightness. Paper-mode deepens to ~#AC312C.",
+        "tonalRamp": ["#4f1a17", "#7e302c", "#a74540", "#cd6058", "#e5736a", "#f2887f", "#febab3", "#ffe7e4"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Plan-Paper",
+        "canonical": "oklch(95.8% 0.0111 89.7)",
+        "hexApprox": "#F4F1E9",
+        "note": "Inversion surface, admin-panel preview ONLY. A warm-cool drafting-paper near-white, never pure white SaaS. Inverts as a blueprint's paper counterpart.",
+        "tonalRamp": ["#06182c", "#092038", "#1a3a59", "#3d5873", "#697d92", "#9ba6b1", "#dad7cf", "#f4f1e9"]
+      },
+      "paper-line": {
+        "role": "neutral",
+        "displayName": "Paper Linework",
+        "canonical": "oklch(45.0% 0.0550 250.0)",
+        "hexApprox": "#3D5873",
+        "note": "Prussian/chalk-blue linework on plan-paper. AA on paper (~5.5:1).",
+        "tonalRamp": ["#06182c", "#092038", "#1a3a59", "#3d5873", "#697d92", "#9ba6b1", "#dad7cf", "#f4f1e9"]
+      },
+      "paper-text": {
+        "role": "neutral",
+        "displayName": "Paper Text",
+        "canonical": "oklch(30.5% 0.0658 252.8)",
+        "hexApprox": "#14304F",
+        "note": "Body text on plan-paper. AAA on paper (~11.9:1).",
+        "tonalRamp": ["#06182c", "#092038", "#1a3a59", "#3d5873", "#697d92", "#9ba6b1", "#dad7cf", "#f4f1e9"]
+      }
+    },
+    "paperModeStates": {
+      "note": "An inversion is not free contrast. On plan-paper, bright amber/green/red fail or weaken; use these deepened values for text/linework. Amber as a FILL keeps dark text on it (~8.7:1).",
+      "amber-text-on-paper": { "canonical": "oklch(55% 0.13 65)", "hexApprox": "#A45E00", "contrastOnPaper": "~3.5:1 (large/UI)" },
+      "green-on-paper": { "canonical": "oklch(48% 0.11 160)", "hexApprox": "#2E7D54", "contrastOnPaper": "~4.5:1" },
+      "red-on-paper": { "canonical": "oklch(50% 0.16 27)", "hexApprox": "#AC312C", "contrastOnPaper": "~4.8:1 (AA)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display (Saira)", "purpose": "Hero statement and largest section heads, the title-block lettering. Condensed/semi-condensed width, tabular figures on so the countdown sets as a centerpiece." },
+      "headline": { "displayName": "Headline (Saira)", "purpose": "Section heads and launch-detail titles." },
+      "title": { "displayName": "Title (Saira)", "purpose": "Card titles, table captions, console step labels." },
+      "body": { "displayName": "Body (Archivo)", "purpose": "All running prose; measure held to 62 to 72ch; line-height 1.65 because light type on the dark ground reads lighter and needs air." },
+      "label": { "displayName": "Label (Archivo)", "purpose": "Coordinate labels, dimension annotations, filter/field labels, status tags. Uppercase, 0.12em tracking." },
+      "data": { "displayName": "Data (Martian Mono)", "purpose": "On-chain data ONLY: addresses, hashes, chain ids, caps, amounts, countdown digits. Tabular figures on, ligatures off so an arrow sequence never corrupts a hash." }
+    },
+    "fontLoading": {
+      "display": { "family": "Saira", "source": "Google Fonts", "axes": "wght 100-900, wdth 50-125", "recommendedInstance": "wght 600, wdth ~85 (SemiCondensed) for display; wdth ~75 (Condensed) acceptable for the largest title-block lettering", "fallback": "'Arial Narrow', sans-serif" },
+      "body": { "family": "Archivo", "source": "Google Fonts", "axes": "wght 100-900, wdth 62-125", "recommendedInstance": "wght 400 body / 600 label, wdth 100", "fallback": "system-ui, sans-serif" },
+      "data": { "family": "Martian Mono", "source": "Google Fonts", "axes": "wght 100-800, wdth 75-112.5", "recommendedInstance": "wght 450, wdth ~87.5 (Condensed) so addresses fit without shrinking below legibility", "featureSettings": "'tnum' 1, 'liga' 0, 'calt' 0", "fallback": "ui-monospace, 'Cascadia Mono', monospace" }
+    },
+    "shadows": [
+      { "name": "none", "value": "none", "purpose": "Default for all structure. The system is flat; depth is tonal step plus hairline rule, never a drop shadow. A blurred drop-shadow card is a dark-SaaS tell and a reject." },
+      { "name": "hairline-rule", "value": "inset 0 0 0 1px color-mix(in oklch, var(--color-chalk) 18%, transparent)", "purpose": "The primary separator/edge for panels and cards. Use chalk at 14-22% alpha for a subordinate rule; full chalk for a primary title-block rule. Rows divide by hairlines, not gaps." },
+      { "name": "amber-signal-halo", "value": "0 0 0 1px var(--color-amber), 0 0 16px -2px color-mix(in oklch, var(--color-amber) 55%, transparent)", "purpose": "The ONLY soft glow allowed, scoped to the live amber indicator and the T-zero moment. It is a light source coming on, not an elevation. Never on cards, never as ambient UI shadow." }
+    ],
+    "motion": [
+      { "name": "ease-mechanical", "value": "cubic-bezier(0.2, 0.8, 0.2, 1)", "purpose": "Default: a fast ease-out into a hard stop. Crisp and mechanical, the click of a sequence step completing. Never bouncy, never elastic." },
+      { "name": "ease-step", "value": "steps(1, end)", "purpose": "Discrete-beat changes (a status row arming, the cap meter incrementing in confident chunks). Each step snaps into place rather than smoothly drifting." },
+      { "name": "dur-instant", "value": "120ms", "purpose": "Hover/press state changes, focus ring seating, the field arming." },
+      { "name": "dur-step", "value": "220ms", "purpose": "One sequence-step beat (a rule extending, a dimension line measuring out, a panel arming)." },
+      { "name": "dur-draw", "value": "600ms", "purpose": "A schematic drawing itself (the vesting curve stroking on, the cap meter seating)." },
+      { "name": "dur-load-sequence", "value": "1400ms", "purpose": "Total budget for the orchestrated systems-online page-load on Home: title block rules in, countdown digits set, status rows arm in order, amber signal comes on. Under ~1.5s, choreographed and brief." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce", "purpose": "The orchestrated sequence collapses to its final state instantly; the console still works without animated transitions; only opacity/transform are ever animated, never layout properties." }
+    ],
+    "breakpoints": [
+      { "name": "narrow", "value": "375px", "purpose": "Phone. Addresses wrap or truncate-with-copy rather than shrink below legibility; tables become stacked ruled rows; nav collapses to wordmark plus square menu." },
+      { "name": "mid", "value": "834px", "purpose": "Tablet. The drafting grid relaxes to fewer columns; dense tables keep tabular numerals." },
+      { "name": "wide", "value": "1440px", "purpose": "Desktop. The full title-block composition, margin coordinate labels, and dual-register density." }
+    ],
+    "grid": {
+      "note": "A strict, visible drafting grid is the voice, not a hidden scaffold. Hairline gridlines, dimension marks, callout leaders, and coordinate labels in the margins are part of the look.",
+      "columns": 12,
+      "gutter": "clamp(16px, 2vw, 24px)",
+      "margin": "clamp(20px, 5vw, 72px)",
+      "maxWidth": "1440px",
+      "prose-measure": "62-72ch"
+    },
+    "radiusScale": {
+      "none": { "value": "0px", "purpose": "All structure: cards, panels, tables, the hero, badges, chips, avatars, wells. Drafting-sharp, knife-edged." },
+      "control": { "value": "2px", "purpose": "Interactive controls ONLY (buttons, inputs, the wallet-connect affordance, console controls, toggles). A maximum ceiling, not a target; 0px on controls is also acceptable and often better. No rounded-lg, no rounded-full, ever." }
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button (Go)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single amber 'go' control: live/authorized/primary action. Dark blue-black on amber, never white. Used sparingly so amber stays the one signal.",
+      "html": "<button class=\"ds-btn-primary\">Start a launch</button>",
+      "css": ".ds-btn-primary { font-family: Archivo, system-ui, sans-serif; font-weight: 600; font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase; color: #06182c; background: #f6a431; border: none; border-radius: 2px; padding: 14px 28px; cursor: pointer; transition: background 120ms cubic-bezier(0.2,0.8,0.2,1), transform 120ms cubic-bezier(0.2,0.8,0.2,1); } .ds-btn-primary:hover { background: #ffb23e; } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid #eaf1f7; outline-offset: 2px; } .ds-btn-primary:disabled { background: #173a5e; color: #6e89a7; cursor: not-allowed; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Non-primary actions, ruled and flat, so the amber primary stays rare. Lifts one tonal step on hover.",
+      "html": "<button class=\"ds-btn-secondary\">View launch log</button>",
+      "css": ".ds-btn-secondary { font-family: Archivo, system-ui, sans-serif; font-weight: 600; font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase; color: #eaf1f7; background: #0e2a47; border: 1px solid color-mix(in oklch, #eaf1f7 24%, transparent); border-radius: 2px; padding: 13px 27px; cursor: pointer; transition: background 120ms cubic-bezier(0.2,0.8,0.2,1); } .ds-btn-secondary:hover { background: #173a5e; border-color: color-mix(in oklch, #eaf1f7 40%, transparent); } .ds-btn-secondary:focus-visible { outline: 2px solid #eaf1f7; outline-offset: 2px; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Square filter/chain chip on the launches table. Active state steps up one value and shows a left amber tick (amber marks the 'on' selection). Never pill-rounded.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"false\">Ethereum</button><button class=\"ds-chip ds-chip--active\" aria-pressed=\"true\">Base</button>",
+      "css": ".ds-chip { font-family: Archivo, system-ui, sans-serif; font-weight: 600; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: #8fb2cc; background: #0a2038; border: 1px solid color-mix(in oklch, #eaf1f7 14%, transparent); border-radius: 0; padding: 5px 12px; cursor: pointer; transition: background 120ms, color 120ms; } .ds-chip:hover { color: #eaf1f7; } .ds-chip--active { color: #eaf1f7; background: #173a5e; border-left: 2px solid #f6a431; padding-left: 11px; } .ds-chip:focus-visible { outline: 2px solid #eaf1f7; outline-offset: 2px; }"
+    },
+    {
+      "name": "Status Tag",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Operator status, color paired with a glyph and a word so it never relies on color alone. Green=claim open, red=paused/failed, amber=live.",
+      "html": "<span class=\"ds-status ds-status--live\"><span class=\"ds-status__dot\" aria-hidden=\"true\"></span>Live</span><span class=\"ds-status ds-status--ok\"><span class=\"ds-status__dot\" aria-hidden=\"true\"></span>Claim open</span><span class=\"ds-status ds-status--err\"><span class=\"ds-status__dot\" aria-hidden=\"true\"></span>Paused</span>",
+      "css": ".ds-status { display: inline-flex; align-items: center; gap: 7px; font-family: Archivo, system-ui, sans-serif; font-weight: 600; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: #eaf1f7; background: #0e2a47; border: 1px solid color-mix(in oklch, #eaf1f7 14%, transparent); border-radius: 0; padding: 4px 10px; } .ds-status__dot { width: 7px; height: 7px; border-radius: 0; flex: none; } .ds-status--live .ds-status__dot { background: #f6a431; box-shadow: 0 0 8px -1px color-mix(in oklch, #f6a431 55%, transparent); } .ds-status--ok .ds-status__dot { background: #74c79c; } .ds-status--err .ds-status__dot { background: #f08a82; }"
+    },
+    {
+      "name": "Launch Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "A launch entry as a panel ruled onto the sheet: square, flat, one tonal step up, bounded by a hairline, with a title-block header rule. No shadow.",
+      "html": "<article class=\"ds-card\"><header class=\"ds-card__head\"><span class=\"ds-card__label\">Launch 011 / Base</span></header><h3 class=\"ds-card__title\">Meridian Protocol</h3><p class=\"ds-card__amount\">2,140,000 USDC raised / 1,800,000 target</p></article>",
+      "css": ".ds-card { background: #173a5e; border: 1px solid color-mix(in oklch, #eaf1f7 16%, transparent); border-radius: 0; padding: 16px; transition: border-color 120ms cubic-bezier(0.2,0.8,0.2,1); } .ds-card:hover { border-color: color-mix(in oklch, #eaf1f7 36%, transparent); } .ds-card__head { border-bottom: 1px solid color-mix(in oklch, #eaf1f7 22%, transparent); padding-bottom: 8px; margin-bottom: 12px; } .ds-card__label { font-family: Archivo, system-ui, sans-serif; font-weight: 600; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: #8fb2cc; } .ds-card__title { font-family: Saira, 'Arial Narrow', sans-serif; font-weight: 600; font-size: 1.375rem; line-height: 1.05; color: #eaf1f7; margin: 0 0 8px; } .ds-card__amount { font-family: 'Martian Mono', ui-monospace, monospace; font-weight: 450; font-size: 0.8125rem; font-feature-settings: 'tnum' 1, 'liga' 0; letter-spacing: -0.01em; color: #eaf1f7; margin: 0; }"
+    },
+    {
+      "name": "Text Input / Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "A fill-in field, like a form on a drawing: recessed well, heavier bottom rule, focus arms an amber underline (no glow). 2px max radius.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field__label\">Raise target (USD)</span><input class=\"ds-field__input\" inputmode=\"numeric\" placeholder=\"1,800,000\" /></label>",
+      "css": ".ds-field { display: block; } .ds-field__label { display: block; font-family: Archivo, system-ui, sans-serif; font-weight: 600; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: #8fb2cc; margin-bottom: 6px; } .ds-field__input { width: 100%; box-sizing: border-box; font-family: 'Martian Mono', ui-monospace, monospace; font-weight: 450; font-size: 0.875rem; font-feature-settings: 'tnum' 1, 'liga' 0; color: #eaf1f7; background: #0a2038; border: 1px solid color-mix(in oklch, #eaf1f7 16%, transparent); border-bottom: 2px solid color-mix(in oklch, #eaf1f7 30%, transparent); border-radius: 2px; padding: 11px 14px; transition: border-color 120ms cubic-bezier(0.2,0.8,0.2,1); } .ds-field__input::placeholder { color: #6e89a7; } .ds-field__input:focus { outline: none; border-color: color-mix(in oklch, #eaf1f7 40%, transparent); border-bottom-color: #f6a431; } .ds-field__input:disabled { color: #6e89a7; background: #0e2a47; cursor: not-allowed; }"
+    },
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "refersTo": "button-ghost",
+      "description": "A ruled top bar on the ground with a chalk hairline beneath, title-block wordmark in Saira, uppercase Archivo links; the active route carries a short amber tick (the only amber in the chrome).",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav__mark\" href=\"/\">HALYARD</a><ul class=\"ds-nav__links\"><li><a class=\"ds-nav__link ds-nav__link--active\" href=\"/launches\">Launches</a></li><li><a class=\"ds-nav__link\" href=\"/framework\">Framework</a></li><li><a class=\"ds-nav__link\" href=\"/operations\">Operations</a></li></ul></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; background: #0e2a47; border-bottom: 1px solid color-mix(in oklch, #eaf1f7 18%, transparent); padding: 14px clamp(20px, 5vw, 72px); } .ds-nav__mark { font-family: Saira, 'Arial Narrow', sans-serif; font-weight: 600; font-size: 1.125rem; letter-spacing: 0.04em; color: #eaf1f7; text-decoration: none; } .ds-nav__links { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; } .ds-nav__link { position: relative; font-family: Archivo, system-ui, sans-serif; font-weight: 600; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: #8fb2cc; text-decoration: none; padding: 6px 0; transition: color 120ms; } .ds-nav__link:hover { color: #eaf1f7; } .ds-nav__link--active { color: #eaf1f7; } .ds-nav__link--active::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #f6a431; } .ds-nav__link:focus-visible { outline: 2px solid #eaf1f7; outline-offset: 3px; }"
+    },
+    {
+      "name": "Contract Address (copyable)",
+      "kind": "custom",
+      "refersTo": "data-cell",
+      "description": "On-chain data, the auditor's surface: Martian Mono, tabular, ligatures off, chain identified, copyable, explorer-linked. Every contract reference uses this.",
+      "html": "<div class=\"ds-addr\"><span class=\"ds-addr__chain\">Base</span><code class=\"ds-addr__hash\">0x7Af3c19d4E2b8a1F0c6D5e4B3a2C1d0E9f8A7b6C</code><button class=\"ds-addr__copy\" aria-label=\"Copy address\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\"/><path d=\"M5 15V5a0 0 0 0 1 0 0h10\"/></svg></button></div>",
+      "css": ".ds-addr { display: flex; align-items: center; gap: 10px; background: #0a2038; border: 1px solid color-mix(in oklch, #eaf1f7 14%, transparent); border-radius: 0; padding: 8px 12px; } .ds-addr__chain { font-family: Archivo, system-ui, sans-serif; font-weight: 600; font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: #8fb2cc; flex: none; } .ds-addr__hash { font-family: 'Martian Mono', ui-monospace, monospace; font-weight: 450; font-size: 0.8125rem; font-feature-settings: 'tnum' 1, 'liga' 0, 'calt' 0; letter-spacing: -0.01em; color: #eaf1f7; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ds-addr__copy { flex: none; display: inline-flex; color: #8fb2cc; background: transparent; border: none; padding: 4px; cursor: pointer; border-radius: 2px; transition: color 120ms; } .ds-addr__copy:hover { color: #f6a431; } .ds-addr__copy:focus-visible { outline: 2px solid #eaf1f7; outline-offset: 1px; }"
+    },
+    {
+      "name": "Cap Meter (signature data-viz)",
+      "kind": "custom",
+      "refersTo": "data-cell",
+      "description": "A ruled, dimensioned track filling in confident increments: chalk fill, amber soft-cap and hard-cap marks, percentage in tabular mono. Drawn as a blueprint dimension, not a stock progress bar.",
+      "html": "<figure class=\"ds-meter\"><div class=\"ds-meter__head\"><span class=\"ds-meter__label\">Cap filled</span><span class=\"ds-meter__pct\">71.4%</span></div><div class=\"ds-meter__track\"><div class=\"ds-meter__fill\" style=\"width:71.4%\"></div><span class=\"ds-meter__mark ds-meter__mark--soft\" style=\"left:40%\"></span><span class=\"ds-meter__mark ds-meter__mark--hard\" style=\"left:100%\"></span></div><div class=\"ds-meter__dims\"><span>0</span><span>Soft 1.8M</span><span>Hard 4.2M</span></div></figure>",
+      "css": ".ds-meter { margin: 0; } .ds-meter__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; } .ds-meter__label { font-family: Archivo, system-ui, sans-serif; font-weight: 600; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: #8fb2cc; } .ds-meter__pct { font-family: 'Martian Mono', ui-monospace, monospace; font-weight: 450; font-size: 1rem; font-feature-settings: 'tnum' 1; color: #eaf1f7; } .ds-meter__track { position: relative; height: 14px; background: #0a2038; border: 1px solid color-mix(in oklch, #eaf1f7 18%, transparent); border-radius: 0; overflow: visible; } .ds-meter__fill { height: 100%; background: repeating-linear-gradient(90deg, #eaf1f7 0 2px, color-mix(in oklch, #eaf1f7 70%, transparent) 2px 4px); transition: width 220ms cubic-bezier(0.2,0.8,0.2,1); } .ds-meter__mark { position: absolute; top: -3px; bottom: -3px; width: 2px; } .ds-meter__mark--soft { background: #8fb2cc; } .ds-meter__mark--hard { background: #f6a431; } .ds-meter__dims { display: flex; justify-content: space-between; margin-top: 6px; font-family: 'Martian Mono', ui-monospace, monospace; font-size: 0.6875rem; font-feature-settings: 'tnum' 1; color: #8fb2cc; }"
+    },
+    {
+      "name": "Live Signal (T-zero light)",
+      "kind": "custom",
+      "refersTo": "button-primary",
+      "description": "The amber launch light coming on. The ONLY place the amber halo appears. Reads as a light source, not an elevation. Paired with a word so it is not color-alone.",
+      "html": "<div class=\"ds-signal ds-signal--live\"><span class=\"ds-signal__lamp\" aria-hidden=\"true\"></span><span class=\"ds-signal__text\">Sale live</span></div>",
+      "css": ".ds-signal { display: inline-flex; align-items: center; gap: 10px; font-family: Archivo, system-ui, sans-serif; font-weight: 600; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: #eaf1f7; } .ds-signal__lamp { width: 10px; height: 10px; border-radius: 0; flex: none; background: #2a2f3a; } .ds-signal--live .ds-signal__lamp { background: #f6a431; box-shadow: 0 0 0 1px #f6a431, 0 0 16px -2px color-mix(in oklch, #f6a431 55%, transparent); } @media (prefers-reduced-motion: no-preference) { .ds-signal--live .ds-signal__lamp { animation: ds-lamp-on 220ms cubic-bezier(0.2,0.8,0.2,1) 1; } } @keyframes ds-lamp-on { from { background: #2a2f3a; box-shadow: none; } to { background: #f6a431; box-shadow: 0 0 0 1px #f6a431, 0 0 16px -2px color-mix(in oklch, #f6a431 55%, transparent); } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The launch plan pinned to the drafting table, the night before T-zero.",
+    "overview": "Halyard is a cyanotype. You are not looking at a screen; you are looking at the printed launch plan, deep Prussian blue with the work drawn on it in chalk-white, every dimension labeled, every line ruled with a straightedge. One amber light sits by the clock and it is off until the launch is authorized. This is mission control rendered as an engineering document, not a crypto site faking urgency. The brand voice is three physical words: matte (a photographic print, never a lit screen), ruled (drawn with a straightedge, hairlines and dimension marks and a title block), exact (tabular, dimensioned, on schedule). The system runs on a single drenched cool hue. The Cyanotype Ground carries every public surface; chalk-white and pale-cyan are the linework; structure reads by value and by hairline rule, never by glow and never by a drop shadow. Exactly one warm color exists, Sodium Amber, held sacred: it means live, authorized, go, claim-open, T-zero, and the primary action, and nothing decorative is ever amber. Two honest state colors (drafting-green for confirmed, signal-red for failed or wrong-network) tell the operator the truth without becoming a second accent. The density is dual-register on one grid: data and console surfaces are launch-day dense, while the argument surfaces breathe on dimensioned margins; even the whitespace is ruled. It rejects the entire crypto-neon vocabulary, the DeFi dark-SaaS look, navy-and-gold institutional finance, security-vendor brochures, the memecoin hype site, and the Webflow card template, and it deliberately differs from every Aphelion-sibling the studio has shipped.",
+    "keyCharacteristics": [
+      "Drenched single-hue cool ground (deep matte cyanotype blue), with one warm sodium-amber signal held to a single meaning.",
+      "Drafting-sharp geometry: 0px corners on all structure; a 2px ceiling on interactive controls only.",
+      "Dual-register density on one strict, visible drafting grid: dense data and console, breathing argument, ruled whitespace throughout.",
+      "The drawing is the interface: grid, hairline rules, dimension marks, title block, and schematic data-viz are the layout system, not decoration over a generic dashboard.",
+      "Mechanical, sequence-step motion: one orchestrated systems-online page-load on Home, the launch console as the interactive signature, minimal in-character scroll reveals, no decorative animation.",
+      "One functional inversion only: the read-only admin-panel preview flips to plan-paper (chalk-blue lines on a warm near-white drafting sheet); every other public surface stays on the blue."
+    ],
+    "rules": [
+      { "name": "The One Signal Rule", "body": "Amber means live, authorized, go, and nothing else, ever. It appears on a small fraction of any screen; its rarity is the entire emotional payload. Spending amber on decoration is a defect, not a style choice.", "section": "colors" },
+      { "name": "The Matte Print Rule", "body": "The ground is a photographic print, not a lit screen. Value separation comes from the blue ramp and hairline rules, never from glow, gradient-mesh, or a drop shadow. If the blue starts reading as a near-black dark-SaaS dashboard with glowing accents, it has failed even though it is blue.", "section": "colors" },
+      { "name": "The Two Sub-States Rule", "body": "Drafting-green and signal-red are the only colors besides amber, they exist only for true operator state, and they never carry the meaning amber carries. A multi-color data-viz palette or a rainbow chart is prohibited.", "section": "colors" },
+      { "name": "The Data-Only Mono Rule", "body": "Martian Mono appears only on on-chain data (addresses, hashes, chain ids, caps, amounts, countdown digits). Mono is forbidden for headlines, body prose, marketing copy, or techy flavor. Mono-as-aesthetic is a reject; the mono is for legibility, not costume.", "section": "typography" },
+      { "name": "The Tabular Numerals Rule", "body": "Every number that updates or aligns (the countdown, the cap meter, raise targets versus results, vesting percentages, participant counts) is set with tabular figures so digits never reflow or jiggle. Numbers are a designed centerpiece, not an afterthought.", "section": "typography" },
+      { "name": "The Title-Block Rule", "body": "Display Saira is set in a condensed or semi-condensed width and used for load-bearing structural headings, the lettering of a drawing's title block. It is never the warm humanist voice; it is drafted and exact.", "section": "typography" },
+      { "name": "The No-Shadow Rule", "body": "Structure casts no shadow. Cards, panels, tables, inputs, and the hero are flat and ruled. Depth is value and hairline, never blur. A blurred drop-shadow card is a dark-SaaS tell and an instant reject.", "section": "elevation" },
+      { "name": "The Amber Is A Light, Not A Shadow Rule", "body": "The only soft glow allowed is the amber signal's own warm halo, scoped to the live indicator and T-zero. Everything else is matte.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the ground a matte, photographic Prussian cyanotype (~#0E2A47, oklch(28% 0.063 252)); separate surfaces by tonal steps on the blue ramp plus chalk hairline rules.",
+      "Do hold amber (~#F6A431) to one meaning: live, authorized, go, claim-open, T-zero, the active step, the primary CTA. If amber appears, something is on.",
+      "Do put dark blue-black text on every amber control (well-deep on amber, about 8.7:1). Verify amber both as text and as a control fill.",
+      "Do keep all structure square (0px); cap the softening on interactive controls at 2px, as a ceiling, not a target.",
+      "Do scope Martian Mono to on-chain data only, with tabular figures on and ligatures off, so addresses and hashes stay exact and columns stay true.",
+      "Do set the countdown and the cap meter as loud, sober, tabular typographic centerpieces; a flight-controller's clock, calm and exact.",
+      "Do draw every chart (vesting curve, cap meter, timeline, flow) as a blueprint schematic in chalk, pale-cyan, and amber, with dimension marks; make every contract address monospace, copyable, and explorer-linked.",
+      "Do write honest states in voice: 'Sale opens in 02:41:08,' 'Cliff not passed,' 'Already claimed,' and the empty state 'No Solana staking launches yet. Try a broader filter, or browse all 14.'",
+      "Do pair every state color with a glyph and a word (green plus 'Claim open,' red plus 'Wrong network'); never rely on color alone.",
+      "Do invert only the read-only admin-panel preview to Plan-Paper, as a blueprint's paper counterpart, and re-check contrast for every state on the paper.",
+      "Do keep motion mechanical: one orchestrated systems-online page-load on Home (under about 1.5s), discrete sequence-step beats, ease-out into a hard stop; honor prefers-reduced-motion by collapsing to the final state."
+    ],
+    "donts": [
+      "Don't use any crypto-neon move: no glowing cyan or magenta, no particle field, no grid-floor horizon, no purple aura, no glowing screen-blue, no 3D rendered coin. This is the trap and an instant send-back.",
+      "Don't render the DeFi dark-SaaS look: no Linear or Vercel slate-and-glow, no glassmorphism cards, no gradient-mesh hero, no blurred drop shadows on structure. If value separation comes from glow or shadow instead of the blue ramp and hairlines, it has failed.",
+      "Don't let the blue tip into a near-black navy dark dashboard; it must read as a matte print, not a generic dark mode.",
+      "Don't introduce any second accent: no secondary blue button-accent, no teal highlight, no purple link, no multi-color or rainbow data-viz palette. One amber, full stop.",
+      "Don't use Inter, DM Sans, Space Grotesk, Plus Jakarta Sans, IBM Plex anything, Outfit, Instrument, Syne, or any reflex-list face as the workhorse; don't use a decorative hacker-terminal mono; don't set body prose or headlines in mono.",
+      "Don't ship a hero with a big gradient number and three identical stat cards, or identical icon-heading-blurb cards marching down any page; the three audience routes are distinct ruled callouts, not three matching cards.",
+      "Don't make a 'verified,' 'audited,' or 'raised X' claim without a checkable artifact: no raise number without a launch log, no green badge linking nowhere, no contract address that is not monospace, copyable, and explorer-linked.",
+      "Don't use faux-blueprint kitsch: no sepia or cyan blueprint-paper JPG texture, no coffee-stain or grunge overlay, no torn-paper edge, no skeuomorphic rolled-up-drawing illustration. The blueprint is a design system, not a stock texture.",
+      "Don't spend amber on a disabled control; a disabled state is muted, lower-contrast, and obviously inert, never a washed-out amber that still looks clickable.",
+      "Don't adrenalize the countdown (no huge flashing red numbers, no 'HURRY'); the countdown is sober and exact, calm under deadline.",
+      "Don't use crypto-culture tells (rocket, moon, fire, gem emoji, 'gm,' 'wagmi,' 'to the moon,' a mascot, a ticker-tape marquee) or AI-slop copy ('empowering your launch journey,' 'seamless web3 experience,' 'unlock the power of,' 'revolutionize').",
+      "Don't drift toward any Aphelion-sibling world: not a warm-paper ink ledger or certificate, not a graphite instrument datasheet, not an engineering field manual, not a warm-dim riso record-label. And never an em dash anywhere."
+    ]
+  }
+}

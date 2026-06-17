@@ -1,0 +1,889 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN TOKENS: Halyard (Aphelion Labs)
+   Source: DESIGN.md + .portfolio-factory/motion-plan.md
+   Filled by Phase 3.7 (scaffold-finalize).
+   ============================================================ */
+
+:root {
+  /* ---- Font families ---- */
+  --font-display: var(--font-saira), "Arial Narrow", sans-serif;
+  --font-body: var(--font-archivo), system-ui, sans-serif;
+  --font-mono: var(--font-martian-mono), ui-monospace, "Cascadia Mono", monospace;
+
+  /* ---- Colors: electric void ground (OKLCH) ---- */
+  --color-ground:      oklch(16.5% 0.095 285.0);    /* Electric Void, deep violet */
+  --color-ground-alt:  oklch(19.5% 0.105 283.5);    /* Alternate band */
+  --color-well:        oklch(12.5% 0.075 287.0);    /* Sunken well */
+  --color-well-deep:   oklch(9.0%  0.060 288.5);    /* Deepest void */
+  --color-raised:      oklch(24.0% 0.115 282.0);    /* Cards + callouts */
+
+  /* ---- Colors: violet-white linework ---- */
+  --color-chalk:       oklch(96.5% 0.012 285.0);    /* Primary text */
+  --color-chalk-dim:   oklch(91.0% 0.016 284.0);    /* Dim variant */
+  --color-pale-cyan:   oklch(76.0% 0.060 275.0);    /* Periwinkle secondary */
+  --color-pale-cyan-deep: oklch(70.0% 0.070 276.0);
+
+  /* ---- Colors: electric cyan (PRIMARY SIGNAL) ---- */
+  --color-amber:       oklch(76.5% 0.230 195.0);    /* Electric Cyan, live/go/CTA */
+  --color-amber-bright: oklch(83.0% 0.225 192.0);   /* Hover/active of primary */
+
+  /* ---- Colors: hot magenta (ENERGY ACCENT) ---- */
+  --color-magenta:     oklch(70.0% 0.270 328.0);    /* Hot Magenta, secondary */
+  --color-magenta-bright: oklch(75.5% 0.260 326.0); /* Hover of magenta */
+
+  /* ---- Colors: electric violet (TERTIARY ACCENT) ---- */
+  --color-violet:      oklch(68.0% 0.260 295.0);    /* Electric Violet */
+  --color-violet-bright: oklch(74.0% 0.250 293.0);
+
+  /* ---- Colors: functional state ---- */
+  --color-draft-green: oklch(74.0% 0.210 145.0);    /* Success, confirmed */
+  --color-signal-red:  oklch(67.0% 0.210 26.0);     /* Error, failed */
+
+  /* ---- Colors: plan-paper inversion (admin preview ONLY) ---- */
+  --color-paper:       oklch(96.5% 0.010 285.0);    /* Violet-tinted near-white */
+  --color-paper-line:  oklch(48.0% 0.085 280.0);    /* Violet linework */
+  --color-paper-text:  oklch(24.0% 0.105 285.0);    /* Dark violet text */
+
+  /* ---- Gradient tokens ---- */
+  --gradient-primary:
+    linear-gradient(135deg, var(--color-amber) 0%, var(--color-magenta) 100%);
+  --gradient-secondary:
+    linear-gradient(135deg, var(--color-violet) 0%, var(--color-magenta) 100%);
+  --gradient-ground:
+    radial-gradient(ellipse at 28% 12%, oklch(22% 0.130 290) 0%, var(--color-ground) 58%);
+
+  /* ---- Semantic color aliases ---- */
+  --color-bg:                var(--color-ground);
+  --color-surface:           var(--color-raised);
+  --color-text-primary:      var(--color-chalk);
+  --color-text-secondary:    var(--color-pale-cyan);
+  --color-accent:            var(--color-amber);
+  --color-accent-secondary:  var(--color-magenta);
+  --color-state-success:     var(--color-draft-green);
+  --color-state-error:       var(--color-signal-red);
+
+  /* ---- Corner radius: drafting-sharp ---- */
+  --radius-structural: 0px;
+  --radius-control:    2px;
+
+  /* ---- Typography: font sizes (fluid clamp scales) ---- */
+  --text-display:  clamp(2.75rem, 6.5vw, 6rem);
+  --text-headline: clamp(1.75rem, 3.5vw, 2.75rem);
+  --text-title:    clamp(1.125rem, 1.6vw, 1.375rem);
+  --text-body:     clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
+  --text-label:    0.75rem;
+  --text-data:     0.8125rem;
+
+  /* ---- Typography: weights ---- */
+  --weight-display:  600;
+  --weight-headline: 600;
+  --weight-title:    500;
+  --weight-body:     400;
+  --weight-label:    600;
+  --weight-data:     450;
+
+  /* ---- Typography: line heights ---- */
+  --leading-display:  0.98;
+  --leading-headline: 1.05;
+  --leading-title:    1.2;
+  --leading-body:     1.65;
+  --leading-label:    1.2;
+  --leading-data:     1.45;
+
+  /* ---- Typography: tracking ---- */
+  --tracking-display:  -0.01em;
+  --tracking-headline: -0.005em;
+  --tracking-label:    0.12em;
+  --tracking-data:     -0.01em;
+
+  /* ---- Spacing scale (from DESIGN.md) ---- */
+  --space-hair:    1px;
+  --space-xs:      4px;
+  --space-sm:      8px;
+  --space-data:    12px;
+  --space-md:      16px;
+  --space-lg:      24px;
+  --space-xl:      40px;
+  --space-section: clamp(64px, 9vw, 128px);
+  --space-margin:  clamp(20px, 5vw, 72px);
+
+  /* ---- Grid ---- */
+  --grid-columns:  12;
+  --grid-gutter:   clamp(16px, 2vw, 24px);
+  --grid-max-width: 1440px;
+
+  /* ---- Motion tokens (from motion-plan.md) ---- */
+  --motion-duration-instant: 80ms;
+  --motion-duration-fast:    140ms;
+  --motion-duration-base:    240ms;
+  --motion-duration-slow:    360ms;
+  --motion-duration-stroke:  520ms;
+  --motion-step-gap:         90ms;
+
+  --motion-ease-out:        cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-out-strong: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-linear:     linear;
+  --motion-step-end:        steps(1, end);
+
+  /* Signal halos */
+  --motion-halo-amber:
+    0 0 0 1px var(--color-amber),
+    0 0 28px -2px color-mix(in oklch, var(--color-amber) 65%, transparent);
+  --motion-halo-magenta:
+    0 0 0 1px var(--color-magenta),
+    0 0 28px -2px color-mix(in oklch, var(--color-magenta) 65%, transparent);
+  --motion-halo-violet:
+    0 0 0 1px var(--color-violet),
+    0 0 28px -2px color-mix(in oklch, var(--color-violet) 65%, transparent);
+
+  /* ---- Shadow vocabulary ---- */
+  --shadow-none:          none;
+  --shadow-hairline-rule: inset 0 0 0 1px color-mix(in oklch, var(--color-chalk) 16%, transparent);
+  --shadow-glow-primary:
+    0 0 0 1px color-mix(in oklch, var(--color-amber) 55%, transparent),
+    0 0 24px -4px color-mix(in oklch, var(--color-amber) 45%, transparent);
+  --shadow-glow-magenta:
+    0 0 0 1px color-mix(in oklch, var(--color-magenta) 55%, transparent),
+    0 0 24px -4px color-mix(in oklch, var(--color-magenta) 45%, transparent);
+}
+
+/* ============================================================
+   PLAN-PAPER INVERSION: admin preview surface ONLY
+   Applied via .theme-paper or [data-theme="paper"] on the
+   admin-panel preview wrapper.
+   ============================================================ */
+.theme-paper,
+[data-theme="paper"] {
+  --color-bg:               var(--color-paper);
+  --color-surface:          oklch(92.0% 0.012 285.0);
+  --color-ground:           var(--color-paper);
+  --color-raised:           oklch(92.0% 0.012 285.0);
+  --color-well:             oklch(88.5% 0.014 284.0);
+  --color-chalk:            var(--color-paper-text);
+  --color-pale-cyan:        var(--color-paper-line);
+  --color-text-primary:     var(--color-paper-text);
+  --color-text-secondary:   var(--color-paper-line);
+  --color-amber:            oklch(40.0% 0.200 195.0);  /* Darker cyan on paper */
+  --color-magenta:          oklch(42.0% 0.220 328.0);  /* Darker magenta on paper */
+  --color-draft-green:      oklch(44.0% 0.180 145.0);
+  --color-signal-red:       oklch(46.0% 0.200 26.0);
+}
+
+/* ============================================================
+   REDUCED MOTION: belt-and-suspenders floor
+   All CSS transitions/animations collapse when reduce is on.
+   Framer Motion items honor their own reducer; GSAP items use
+   gsap.matchMedia; this block covers the hover/press utility
+   classes and any CSS-only animation.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   BASE ELEMENT STYLES
+   ============================================================ */
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--gradient-ground);
+  background-attachment: fixed;
+  color: var(--color-chalk);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography defaults */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--color-chalk);
+  line-height: var(--leading-headline);
+  letter-spacing: var(--tracking-headline);
+}
+
+/* Tabular numeral support on mono elements */
+code, pre, .font-mono,
+[class*="martian"] {
+  font-family: var(--font-mono);
+  font-feature-settings: "tnum" 1, "liga" 0, "calt" 0;
+  letter-spacing: var(--tracking-data);
+}
+
+/* Focus ring: crisp chalk-white ruled outline, never removed */
+:focus-visible {
+  outline: 2px solid var(--color-chalk);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   HOVER / PRESS UTILITY CLASSES
+   Source: .portfolio-factory/motion-plan.md Section 4.
+   Every class declared here is named exactly as the plan names
+   it. Duration and easing bind to motion tokens.
+   All transitions: transform, opacity, background-color,
+   border-color, color, box-shadow, text-decoration-color ONLY.
+   No layout properties. No bounce. No spring.
+   ============================================================ */
+
+/* 1. .hover-lift-step
+   Tonal lift with cyan border glow. Applies to: launches table
+   rows, tier comparison columns, team roster entries, operations
+   disclosure rows, framework module blocks. */
+.hover-lift-step {
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-ease-out),
+    border-color var(--motion-duration-fast) var(--motion-ease-out),
+    box-shadow var(--motion-duration-base) var(--motion-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift-step:hover {
+    background-color: var(--color-raised);
+    border-color: color-mix(in oklch, var(--color-amber) 50%, transparent);
+    box-shadow: 0 0 20px -6px color-mix(in oklch, var(--color-amber) 32%, transparent);
+  }
+}
+.hover-lift-step:active {
+  transform: translateY(1px);
+  transition:
+    transform var(--motion-duration-instant) var(--motion-ease-out),
+    background-color var(--motion-duration-fast) var(--motion-ease-out),
+    border-color var(--motion-duration-fast) var(--motion-ease-out);
+}
+.hover-lift-step:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+}
+
+/* 2. .btn-amber
+   Primary CTA. Gradient fill (cyan to magenta), deep text.
+   Applies to: all primary single CTAs per page. */
+.btn-amber {
+  background: var(--gradient-primary);
+  color: var(--color-well-deep);
+  border-radius: var(--radius-control);
+  padding: 14px 28px;
+  font-family: var(--font-body);
+  font-weight: var(--weight-label);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 24px -6px color-mix(in oklch, var(--color-amber) 40%, transparent);
+  transition:
+    box-shadow var(--motion-duration-base) var(--motion-ease-out),
+    transform var(--motion-duration-instant) var(--motion-ease-out),
+    filter var(--motion-duration-fast) var(--motion-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-amber:hover {
+    box-shadow: 0 0 40px -4px color-mix(in oklch, var(--color-amber) 55%, transparent);
+    filter: brightness(1.08);
+  }
+}
+.btn-amber:active {
+  transform: translateY(1px);
+  filter: brightness(0.96);
+}
+.btn-amber:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+}
+.btn-amber:disabled {
+  background: none;
+  background-color: var(--color-raised);
+  color: var(--color-pale-cyan);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  filter: none;
+}
+
+/* 3. .btn-secondary
+   Secondary control: raised fill, cyan hairline border, chalk text.
+   Cyan border brightens + glow on hover.
+   Applies to: all secondary/non-primary actions site-wide. */
+.btn-secondary {
+  background-color: var(--color-raised);
+  color: var(--color-chalk);
+  border: 1px solid color-mix(in oklch, var(--color-amber) 35%, transparent);
+  border-radius: var(--radius-control);
+  padding: 13px 27px;
+  font-family: var(--font-body);
+  font-weight: var(--weight-label);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-ease-out),
+    border-color var(--motion-duration-fast) var(--motion-ease-out),
+    box-shadow var(--motion-duration-base) var(--motion-ease-out),
+    transform var(--motion-duration-instant) var(--motion-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-secondary:hover {
+    background-color: color-mix(in oklch, var(--color-raised) 80%, var(--color-amber) 20%);
+    border-color: color-mix(in oklch, var(--color-amber) 65%, transparent);
+    box-shadow: 0 0 18px -6px color-mix(in oklch, var(--color-amber) 30%, transparent);
+  }
+}
+.btn-secondary:active {
+  transform: translateY(1px);
+}
+.btn-secondary:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+}
+
+/* 4. .btn-ghost / .underline-draw
+   Tertiary/inline link: transparent, chalk text, drawn underline
+   on hover. Applies to: inline links, ghost actions, footer
+   links, secondary link affordances. */
+.btn-ghost,
+.underline-draw {
+  background: transparent;
+  color: var(--color-chalk);
+  border: none;
+  padding: 10px 0;
+  font-family: var(--font-body);
+  font-weight: var(--weight-label);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  text-decoration: none;
+  transition:
+    color var(--motion-duration-fast) var(--motion-ease-out),
+    opacity var(--motion-duration-fast) var(--motion-ease-out);
+}
+.btn-ghost::after,
+.underline-draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--gradient-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--motion-duration-fast) var(--motion-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-ghost:hover,
+  .underline-draw:hover {
+    color: var(--color-amber);
+  }
+  .btn-ghost:hover::after,
+  .underline-draw:hover::after {
+    transform: scaleX(1);
+  }
+}
+.btn-ghost:active,
+.underline-draw:active {
+  opacity: 0.75;
+}
+@media (pointer: coarse) {
+  .btn-ghost:active::after,
+  .underline-draw:active::after {
+    transform: scaleX(1);
+  }
+}
+.btn-ghost:focus-visible,
+.underline-draw:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+}
+.btn-ghost:focus-visible::after,
+.underline-draw:focus-visible::after {
+  display: none;
+}
+
+/* 5. .nav-link
+   Top-bar navigation. Periwinkle at rest, chalk on hover with
+   gradient underline seating in. Active route: gradient tick.
+   Applies to: NavBar links only. */
+.nav-link {
+  position: relative;
+  font-family: var(--font-body);
+  font-weight: var(--weight-label);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-pale-cyan);
+  text-decoration: none;
+  padding: 6px 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  transition:
+    color var(--motion-duration-fast) var(--motion-ease-out);
+}
+.nav-link::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--gradient-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--motion-duration-fast) var(--motion-ease-out);
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--gradient-primary);
+  opacity: 0;
+  transition: opacity var(--motion-duration-fast) var(--motion-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover {
+    color: var(--color-chalk);
+  }
+  .nav-link:hover::before {
+    transform: scaleX(1);
+  }
+}
+.nav-link[aria-current="page"],
+.nav-link-active {
+  color: var(--color-chalk);
+}
+.nav-link[aria-current="page"]::after,
+.nav-link-active::after {
+  opacity: 1;
+}
+.nav-link[aria-current="page"]::before,
+.nav-link-active::before {
+  display: none;
+}
+.nav-link:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 3px;
+}
+
+/* 6. .chip-filter / .chip-filter-active
+   Filter chips. Well bg, periwinkle label at rest. Active: raised
+   bg, chalk, cyan glow + left gradient tick.
+   Applies to: launches filter chips, chain toggles, badges. */
+.chip-filter {
+  background-color: var(--color-well);
+  color: var(--color-pale-cyan);
+  border: 1px solid color-mix(in oklch, var(--color-chalk) 12%, transparent);
+  border-radius: var(--radius-structural);
+  padding: 5px 12px;
+  font-family: var(--font-body);
+  font-weight: var(--weight-label);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-ease-out),
+    color var(--motion-duration-fast) var(--motion-ease-out),
+    border-color var(--motion-duration-fast) var(--motion-ease-out),
+    box-shadow var(--motion-duration-base) var(--motion-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .chip-filter:hover {
+    color: var(--color-amber);
+    border-color: color-mix(in oklch, var(--color-amber) 35%, transparent);
+    background-color: color-mix(in oklch, var(--color-well) 70%, var(--color-raised) 30%);
+    box-shadow: 0 0 14px -5px color-mix(in oklch, var(--color-amber) 28%, transparent);
+  }
+}
+.chip-filter:active {
+  transform: translateY(1px);
+  transition:
+    transform var(--motion-duration-instant) var(--motion-ease-out),
+    background-color var(--motion-duration-fast) var(--motion-ease-out),
+    color var(--motion-duration-fast) var(--motion-ease-out);
+}
+.chip-filter:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+}
+
+.chip-filter-active,
+.chip-filter[aria-pressed="true"] {
+  background-color: color-mix(in oklch, var(--color-raised) 85%, var(--color-amber) 15%);
+  color: var(--color-chalk);
+  border-color: color-mix(in oklch, var(--color-amber) 45%, transparent);
+  border-left: 2px solid var(--color-amber);
+  padding-left: 11px;
+  box-shadow: 0 0 16px -5px color-mix(in oklch, var(--color-amber) 30%, transparent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .chip-filter-active:hover,
+  .chip-filter[aria-pressed="true"]:hover {
+    background-color: color-mix(in oklch, var(--color-raised) 75%, var(--color-amber) 25%);
+    box-shadow: 0 0 22px -4px color-mix(in oklch, var(--color-amber) 38%, transparent);
+  }
+}
+
+/* 7. .field-arm
+   Form field. Recessed well, subtle border.
+   Focus: cyan border + bottom accent + cyan glow.
+   Applies to: all inputs on /start, console, any text/number field. */
+.field-arm {
+  background-color: var(--color-well);
+  color: var(--color-chalk);
+  border: 1px solid color-mix(in oklch, var(--color-amber) 20%, transparent);
+  border-bottom: 2px solid color-mix(in oklch, var(--color-amber) 30%, transparent);
+  border-radius: var(--radius-control);
+  padding: 11px 14px;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  transition:
+    border-color var(--motion-duration-fast) var(--motion-ease-out),
+    border-bottom-color var(--motion-duration-fast) var(--motion-ease-out),
+    box-shadow var(--motion-duration-base) var(--motion-ease-out);
+  outline: none;
+}
+.field-arm::placeholder {
+  color: color-mix(in oklch, var(--color-pale-cyan) 55%, transparent);
+}
+.field-arm:focus,
+.field-arm:focus-within {
+  border-color: color-mix(in oklch, var(--color-amber) 55%, transparent);
+  border-bottom-color: var(--color-amber);
+  box-shadow: 0 4px 18px -6px color-mix(in oklch, var(--color-amber) 35%, transparent);
+  outline: none;
+}
+.field-arm:focus-visible {
+  outline: none;
+  border-bottom-color: var(--color-amber);
+  box-shadow: 0 4px 18px -6px color-mix(in oklch, var(--color-amber) 35%, transparent);
+}
+
+.field-error {
+  border-color: var(--color-signal-red);
+  border-bottom-color: var(--color-signal-red);
+  color: var(--color-signal-red);
+}
+.field-error::placeholder {
+  color: color-mix(in oklch, var(--color-signal-red) 60%, transparent);
+}
+.field-error:focus,
+.field-error:focus-within {
+  border-bottom-color: var(--color-signal-red);
+}
+
+.field-disabled,
+.field-arm[disabled],
+.field-arm:disabled {
+  background-color: color-mix(in oklch, var(--color-ground) 60%, var(--color-well) 40%);
+  color: var(--color-pale-cyan);
+  cursor: not-allowed;
+  opacity: 0.6;
+  border-color: color-mix(in oklch, var(--color-chalk) 8%, transparent);
+}
+
+/* 8. .press-step
+   Generic discrete press for non-button controls. 1px translateY
+   or opacity drop on :active. No scale.
+   Applies to: sim stepper, vesting-curve sample points,
+   toggles, accordion triggers, sort-column headers. */
+.press-step {
+  transition:
+    transform var(--motion-duration-instant) var(--motion-ease-out),
+    opacity var(--motion-duration-instant) var(--motion-ease-out);
+  cursor: pointer;
+}
+.press-step:active {
+  transform: translateY(1px);
+  opacity: 0.85;
+}
+.press-step:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .press-step:hover {
+    /* no hover on coarse pointer; active state carries it */
+  }
+}
+
+/* 9. .copy-affordance / .copy-affordance-copied
+   Copy-to-clipboard for contract addresses. Ghost control
+   adjacent to mono address. Hover: glyph brightens.
+   Success state: green check + "Copied" for ~1.5s.
+   Applies to: every copyable contract address. */
+.copy-affordance {
+  background: transparent;
+  border: none;
+  color: var(--color-pale-cyan);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: var(--radius-control);
+  min-height: 44px;
+  min-width: 44px;
+  transition:
+    color var(--motion-duration-fast) var(--motion-ease-out),
+    background-color var(--motion-duration-fast) var(--motion-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .copy-affordance:hover {
+    color: var(--color-amber);
+    background-color: color-mix(in oklch, var(--color-amber) 12%, transparent);
+    box-shadow: 0 0 12px -4px color-mix(in oklch, var(--color-amber) 28%, transparent);
+  }
+}
+.copy-affordance:active {
+  transform: translateY(1px);
+  transition:
+    transform var(--motion-duration-instant) var(--motion-ease-out),
+    color var(--motion-duration-fast) var(--motion-ease-out);
+}
+.copy-affordance:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 1px;
+}
+
+.copy-affordance-copied {
+  color: var(--color-draft-green);
+  background-color: color-mix(in oklch, var(--color-draft-green) 12%, transparent);
+  transition:
+    color var(--motion-duration-fast) var(--motion-ease-out),
+    background-color var(--motion-duration-fast) var(--motion-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .copy-affordance-copied:hover {
+    color: var(--color-draft-green);
+    background-color: color-mix(in oklch, var(--color-draft-green) 18%, transparent);
+  }
+}
+
+/* ============================================================
+   RANGE INPUT: .halyard-range
+   Blueprint-ruled range slider (the /start raise-target control).
+   Recessed-well track with a chalk hairline; a square chalk thumb
+   (NOT amber: a range thumb is not a live/go control, so the One
+   Signal Rule keeps amber off it). 0px / 2px geometry. 44px hit
+   area via an enlarged transparent thumb box on touch.
+   ============================================================ */
+.halyard-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 36px; /* hit area; the visible track is drawn via ::-track */
+  background: transparent;
+  cursor: pointer;
+}
+/* Track (WebKit) */
+.halyard-range::-webkit-slider-runnable-track {
+  height: 4px;
+  background-color: var(--color-well);
+  border: 1px solid color-mix(in oklch, var(--color-chalk) 22%, transparent);
+  border-radius: var(--radius-control);
+}
+/* Track (Firefox) */
+.halyard-range::-moz-range-track {
+  height: 4px;
+  background-color: var(--color-well);
+  border: 1px solid color-mix(in oklch, var(--color-chalk) 22%, transparent);
+  border-radius: var(--radius-control);
+}
+/* Progress fill (Firefox): chalk, the value drawn so far */
+.halyard-range::-moz-range-progress {
+  height: 4px;
+  background-color: var(--color-chalk);
+  border-radius: var(--radius-control);
+}
+/* Thumb (WebKit): a square chalk dimension handle */
+.halyard-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 20px;
+  margin-top: -9px; /* center on the 4px track */
+  background-color: var(--color-chalk);
+  border: 1px solid var(--color-well-deep);
+  border-radius: var(--radius-control);
+  transition: background-color var(--motion-duration-fast) var(--motion-ease-out);
+}
+/* Thumb (Firefox) */
+.halyard-range::-moz-range-thumb {
+  width: 12px;
+  height: 20px;
+  background-color: var(--color-chalk);
+  border: 1px solid var(--color-well-deep);
+  border-radius: var(--radius-control);
+  transition: background-color var(--motion-duration-fast) var(--motion-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .halyard-range:hover::-webkit-slider-thumb {
+    background-color: var(--color-chalk-dim);
+  }
+  .halyard-range:hover::-moz-range-thumb {
+    background-color: var(--color-chalk-dim);
+  }
+}
+.halyard-range:focus-visible {
+  outline: none;
+}
+.halyard-range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+}
+.halyard-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   GRADIENT UTILITIES
+   New interactive surfaces: gradient text, gradient borders,
+   magenta CTA variant, ambient glow helpers.
+   ============================================================ */
+
+/* Gradient text: cyan-to-magenta, for hero headlines + callout labels */
+.text-gradient {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.text-gradient-secondary {
+  background: var(--gradient-secondary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Gradient border: a 1px gradient-filled inset border */
+.border-gradient {
+  position: relative;
+}
+.border-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  background: var(--gradient-primary);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Magenta CTA: hot pink solid, for secondary page CTAs */
+.btn-magenta {
+  background-color: var(--color-magenta);
+  color: var(--color-well-deep);
+  border-radius: var(--radius-control);
+  padding: 14px 28px;
+  font-family: var(--font-body);
+  font-weight: var(--weight-label);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 24px -6px color-mix(in oklch, var(--color-magenta) 40%, transparent);
+  transition:
+    box-shadow var(--motion-duration-base) var(--motion-ease-out),
+    transform var(--motion-duration-instant) var(--motion-ease-out),
+    filter var(--motion-duration-fast) var(--motion-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-magenta:hover {
+    box-shadow: 0 0 36px -4px color-mix(in oklch, var(--color-magenta) 55%, transparent);
+    filter: brightness(1.08);
+  }
+}
+.btn-magenta:active {
+  transform: translateY(1px);
+  filter: brightness(0.96);
+}
+.btn-magenta:focus-visible {
+  outline: 2px solid var(--color-magenta);
+  outline-offset: 2px;
+}
+
+/* Glow pulse: ambient presence for key live elements */
+@keyframes glow-pulse-primary {
+  0%, 100% {
+    box-shadow: 0 0 0 1px color-mix(in oklch, var(--color-amber) 55%, transparent),
+                0 0 16px -4px color-mix(in oklch, var(--color-amber) 35%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 1px color-mix(in oklch, var(--color-amber) 75%, transparent),
+                0 0 32px -2px color-mix(in oklch, var(--color-amber) 55%, transparent);
+  }
+}
+
+@keyframes glow-pulse-magenta {
+  0%, 100% {
+    box-shadow: 0 0 0 1px color-mix(in oklch, var(--color-magenta) 55%, transparent),
+                0 0 16px -4px color-mix(in oklch, var(--color-magenta) 35%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 1px color-mix(in oklch, var(--color-magenta) 75%, transparent),
+                0 0 32px -2px color-mix(in oklch, var(--color-magenta) 55%, transparent);
+  }
+}
+
+.glow-live {
+  animation: glow-pulse-primary 2.4s ease-in-out infinite;
+}
+.glow-live-magenta {
+  animation: glow-pulse-magenta 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-live,
+  .glow-live-magenta {
+    animation: none;
+    box-shadow: var(--shadow-glow-primary);
+  }
+}
+
+/* Scrollbar: violet-tinted to match ground */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-well-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-raised);
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklch, var(--color-raised) 70%, var(--color-amber) 30%);
+}

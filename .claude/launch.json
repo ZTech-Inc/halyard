@@ -1,0 +1,35 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "halyard-dev",
+      "runtimeExecutable": "./node_modules/.bin/next",
+      "runtimeArgs": ["dev", "--port", "3000"],
+      "port": 3000
+    },
+    {
+      "name": "halyard-launches",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["run", "dev", "--", "--port", "3060"],
+      "port": 3060
+    },
+    {
+      "name": "halyard-operations",
+      "runtimeExecutable": "./node_modules/.bin/next",
+      "runtimeArgs": ["dev", "--port", "3009"],
+      "port": 3009
+    },
+    {
+      "name": "halyard-console",
+      "runtimeExecutable": "./node_modules/.bin/next",
+      "runtimeArgs": ["dev", "--port", "3100"],
+      "port": 3100
+    },
+    {
+      "name": "halyard-framework",
+      "runtimeExecutable": "./node_modules/.bin/next",
+      "runtimeArgs": ["dev", "--port", "3120"],
+      "port": 3120
+    }
+  ]
+}
